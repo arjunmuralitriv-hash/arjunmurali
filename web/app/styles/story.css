@@ -1,0 +1,24 @@
+/* ==========================================================================
+   story.css — DOM pieces of the real-time scene (lib/story). In the prototype story.js injected these rules
+   at runtime; they are the same rules, with the label face taken from --mono so it follows next/font.
+   ========================================================================== */
+
+/* the scene's canvas and its labels are created inside this host; it takes no box of its own */
+.scene-host { display: contents; }
+
+.tags { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.tag { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; font: 400 10px/1.35 var(--mono); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; opacity: 0; will-change: transform, opacity; text-shadow: 0 0 8px #03050A, 0 0 2px #03050A; }
+.tag i { width: 5px; height: 5px; border: 1px solid #5B92FF; border-radius: 50%; flex: none; }
+.tag u { width: 42px; height: 1px; background: rgba(91, 146, 255, .65); flex: none; }
+.tag span { display: block; color: #5B92FF; }
+.tag b { display: block; font-weight: 400; color: #E9EEF8; }
+.tag--l { flex-direction: row-reverse; text-align: right; }
+@media (max-width: 820px) { .tags { display: none; } }
+
+/* In the prototype the word-splitting script ran before first paint. Here it runs after hydration, so until a heading
+   has been split it is held back (no flash of the whole line before the words settle). If the motion layer never runs,
+   the heading appears on its own after 2.5s: nothing can be left invisible. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .display:not(.split), .js .contact__aside h3:not(.split) { opacity: 0; animation: held-heading 0s linear 2.5s forwards; }
+  @keyframes held-heading { to { opacity: 1; } }
+}

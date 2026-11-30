@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type and layout specimen — Arjun Murali portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Shippori+Mincho:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@300..600&family=Inter+Tight:wght@300..600&display=swap" rel="stylesheet">
+<style>
+  :root{--void:#03050A;--ink:#060A14;--blue-900:#0B1F4D;--blue-500:#1E56E0;--accent:#FFC56B;--text:#E9EEF8;--muted:#8C9AB5;--rule:rgba(233,238,248,.16);
+    --display:"Instrument Serif",Georgia,serif;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
+    --d-weight:400;--d-track:-.02em;--d-lead:.9;--d-scale:1}
+  body.b{--display:"Shippori Mincho",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--d-weight:500;--d-track:-.035em;--d-lead:1;--d-scale:.86}
+  body.c{--display:"Fraunces",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;--d-weight:300;--d-track:-.035em;--d-lead:.92;--d-scale:.9}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--ink);color:var(--text);font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .switch{position:sticky;top:0;z-index:10;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 4vw;background:#000;border-bottom:1px solid var(--rule);font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .switch button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--text);background:none;border:1px solid var(--rule);padding:9px 12px;cursor:pointer}
+  .switch button[aria-pressed=true]{border-color:var(--text)}
+  .switch span{margin-left:auto}
+
+  /* tiny, exact labels: the editorial voice */
+  .k{font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .k b{color:var(--text);font-weight:500}
+  .k i{font-style:normal;color:var(--accent)}
+
+  .hero{position:relative;min-height:calc(100vh - 40px);display:grid;grid-template-columns:64px 1fr 64px;grid-template-rows:auto 1fr auto;
+    background:linear-gradient(118deg,transparent 30%,rgba(46,107,255,.16) 46%,rgba(46,107,255,.05) 58%,transparent 72%),radial-gradient(110% 80% at 68% 108%,#1746B8 0%,#0B1F4D 30%,#060A14 62%,#03050A 100%)}
+  .top{grid-column:1/-1;display:grid;grid-template-columns:64px 1fr auto auto;gap:0 40px;align-items:center;border-bottom:1px solid var(--rule);height:64px;padding-right:4vw}
+  .seal{width:64px;height:64px;display:grid;place-items:center;border-right:1px solid var(--rule)}
+  .seal i{width:14px;height:14px;border-radius:50%;background:var(--accent)}
+  .side{writing-mode:vertical-rl;display:flex;justify-content:space-between;align-items:center;padding:28px 0;border-right:1px solid var(--rule)}
+  .side.r{border-right:0;border-left:1px solid var(--rule)}
+  .stage{padding:6vh 4vw 5vh;display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-content:end}
+  h1{grid-column:1/-1;font:var(--d-weight) calc(clamp(52px,12.4vw,236px) * var(--d-scale))/var(--d-lead) var(--display);letter-spacing:var(--d-track)}
+  h1 span{display:block;white-space:nowrap}
+  h1 span+span{font-style:italic;padding-left:calc(1.6em * var(--d-scale))}
+  body.b h1 span+span{font-style:normal;font-weight:400}
+  .meta{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;margin-top:5vh;padding-top:22px;border-top:1px solid var(--rule);align-items:start}
+  .meta .a{grid-column:1/4}.meta .b_{grid-column:5/9;font-size:16px;line-height:1.6;color:#C9D3E6}.meta .c{grid-column:10/13;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  .btn{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:16px 22px;background:var(--accent);color:#060A14;border:1px solid var(--accent)}
+  .lnk{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--rule);padding-bottom:6px}
+  .foot{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid var(--rule);padding:14px 4vw}
+
+  section.p{padding:110px 4vw;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px}
+  .p .num{grid-column:1/3}.p .body{grid-column:4/13}
+  h2{font:var(--d-weight) calc(clamp(36px,6vw,104px) * var(--d-scale))/1 var(--display);letter-spacing:var(--d-track);margin-bottom:54px;max-width:16ch}
+  h2 em{font-style:italic}
+  body.b h2 em{font-style:normal;color:var(--muted)}
+  .row{display:grid;grid-template-columns:56px 1.1fr 1.5fr 110px;gap:24px;align-items:baseline;padding:22px 0;border-top:1px solid var(--rule)}
+  .row:last-child{border-bottom:1px solid var(--rule)}
+  .row .t{font:var(--d-weight) calc(clamp(24px,2.7vw,42px) * var(--d-scale))/1.05 var(--display);letter-spacing:-.015em}
+  .row .d{color:#B4C0D6}
+  .row .s{text-align:right}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;max-width:980px}
+  .cols p{color:#C9D3E6;font-size:16px}
+  .spec{display:grid;grid-template-columns:150px 1fr;gap:20px 30px;align-items:baseline;margin-top:60px}
+  .spec .big{font:var(--d-weight) calc(64px * var(--d-scale))/1 var(--display);letter-spacing:var(--d-track)}
+  @media (max-width:860px){.hero{grid-template-columns:0 1fr 0}.side{display:none}.meta .a,.meta .b_,.meta .c{grid-column:1/-1;margin-bottom:22px}h1 span{white-space:normal}h1 span+span{padding-left:0}
+    .p .num,.p .body{grid-column:1/-1}.p .num{margin-bottom:20px}.row{grid-template-columns:40px 1fr}.row .d,.row .s{grid-column:2;text-align:left}.cols{grid-template-columns:1fr}.top{grid-template-columns:64px 1fr auto}.top .hide{display:none}}
+</style>
+</head>
+<body>
+<div class="switch" role="group" aria-label="Type pairing">
+  Type
+  <button data-c="" aria-pressed="true">A · Instrument Serif + Geist</button>
+  <button data-c="b" aria-pressed="false">B · Shippori Mincho + Hanken Grotesk</button>
+  <button data-c="c" aria-pressed="false">C · Fraunces + Inter Tight</button>
+  <span>Specimen · free typefaces standing in for licensed ones</span>
+</div>
+
+<div class="hero">
+  <div class="top"><div class="seal"><i></i></div><div class="k"><b>Arjun Murali</b></div><div class="k hide">Work &nbsp;·&nbsp; Approach &nbsp;·&nbsp; Capabilities</div><div class="k"><b>Discuss a project</b> <i>→</i></div></div>
+  <div class="side k"><span>Vol. 01 — Portfolio</span><span><i>01</i> / 07</span></div>
+  <div class="stage">
+    <h1><span>Made to measure.</span><span>Built to last.</span></h1>
+    <div class="meta">
+      <div class="a k"><i>I.</i> The block<br><b>Independent digital strategist<br>&amp; full-stack solutions architect</b></div>
+      <p class="b_">I work across strategy, engineering and creative technology to build digital products, intelligent systems and experiences that move businesses forward.</p>
+      <div class="c"><a class="btn" href="#">Discuss a project</a><a class="lnk" href="#">Explore selected work</a></div>
+    </div>
+  </div>
+  <div class="side r k"><span>Scroll</span><span>Dust — Stone</span></div>
+  <div class="foot k"><span>Strategy · Engineering · Creative technology</span><span>2026</span></div>
+</div>
+
+<section class="p">
+  <div class="num k"><i>VI.</i><br><b>Selected work</b><br>07 pieces</div>
+  <div class="body">
+    <h2>Selected <em>work.</em></h2>
+    <div class="row"><span class="k"><i>01</i></span><span class="t">AVVVS</span><span class="d">Ayurveda and healthcare digital ecosystem</span><span class="s k">[status]</span></div>
+    <div class="row"><span class="k"><i>02</i></span><span class="t">Gloveda Herbals</span><span class="d">D2C skincare and digital brand experience</span><span class="s k">[status]</span></div>
+    <div class="row"><span class="k"><i>03</i></span><span class="t">Latest Printing &amp; Publishing</span><span class="d">ERP and operational coordination</span><span class="s k">[status]</span></div>
+    <div class="row"><span class="k"><i>04</i></span><span class="t">Gloveda Revive</span><span class="d">Ayur-Medi cosmetic clinic website and admin panel</span><span class="s k">[status]</span></div>
+  </div>
+</section>
+
+<section class="p">
+  <div class="num k"><i>II.</i><br><b>Approach</b></div>
+  <div class="body">
+    <h2>Good technology begins <em>with understanding</em> the problem.</h2>
+    <div class="cols">
+      <p>Body text is a quiet sans-serif at fifteen to sixteen pixels. It steps back so the serif headlines can carry the voice. This paragraph is placeholder copy to show texture and measure.</p>
+      <p>Small uppercase labels in a monospace carry the facts: numbers, dates, status, the stack. They are tiny on purpose. Precision at small sizes is most of what reads as expensive.</p>
+    </div>
+    <div class="spec">
+      <span class="k">Display</span><span class="big">Aa Gg Rr 0123</span>
+      <span class="k">Text</span><span style="font-size:16px">The quick brown fox jumps over the lazy dog. 0123456789</span>
+      <span class="k">Label</span><span class="k"><b>Selected work</b> · <i>07</i> pieces · 2026</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const b of document.querySelectorAll('.switch button')) b.onclick = () => { document.body.className = b.dataset.c;
+    document.querySelectorAll('.switch button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+</script>
+</body>
+</html>

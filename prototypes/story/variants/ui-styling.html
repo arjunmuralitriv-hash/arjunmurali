@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arjun Murali — Digital strategist &amp; full-stack solutions architect</title>
+<meta name="description" content="Independent digital strategist and full-stack solutions architect working across strategy, engineering and creative technology.">
+<meta name="color-scheme" content="dark">
+
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@300,400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   Theme — shadcn/ui token convention (HSL triplets, consumed as hsl(var(--x)))
+   60  black      --background / --card / --muted
+   30  blue light --secondary / --blue-* (gradients, washes, rules)
+   10  vermilion  --primary / --accent
+   ========================================================================== */
+@layer base, components, utilities;
+
+@layer base {
+  :root, .dark {
+    --background: 222 40% 4%;
+    --foreground: 214 32% 92%;
+    --card: 221 38% 6%;
+    --card-foreground: 214 32% 92%;
+    --popover: 221 38% 6%;
+    --popover-foreground: 214 32% 92%;
+    --primary: 10 86% 60%;
+    --primary-foreground: 222 45% 5%;
+    --secondary: 218 58% 14%;
+    --secondary-foreground: 214 32% 92%;
+    --muted: 220 32% 9%;
+    --muted-foreground: 216 18% 70%;
+    --accent: 10 86% 60%;
+    --accent-foreground: 222 45% 5%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 34% 17%;
+    --input: 217 30% 30%;
+    --ring: 212 92% 68%;
+    --radius: 0.125rem;
+
+    /* the 30%: blue used only as light */
+    --blue-deep: 221 72% 20%;
+    --blue: 216 84% 42%;
+    --blue-light: 212 92% 68%;
+
+    --font-display: "Zodiak", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-sans: "Switzer", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+    --gutter: clamp(1.25rem, 4vw, 3.5rem);
+    --col-gap: clamp(1rem, 1.7vw, 1.5rem);
+    --header-h: 4.5rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+  body {
+    margin: 0;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+
+  /* shadcn focus pattern: ring + offset in background colour */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+    border-radius: var(--radius);
+  }
+}
+
+@layer components {
+  /* ---------- layout primitives ---------- */
+  .wrap { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: var(--gutter); }
+  .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .skip {
+    position: absolute; left: var(--gutter); top: -4rem; z-index: 100;
+    padding: .625rem 1rem; background: hsl(var(--foreground)); color: hsl(var(--background));
+    font-size: .875rem; font-weight: 500;
+  }
+  .skip:focus { top: .75rem; }
+
+  /* ---------- type ---------- */
+  .label {
+    font-family: var(--font-mono);
+    font-size: .6875rem;
+    line-height: 1.4;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+  }
+  .label--accent { color: hsl(var(--primary)); }
+  .display {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -.022em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .lede { font-size: clamp(1.0625rem, .35vw + 1rem, 1.25rem); line-height: 1.55; color: hsl(var(--foreground)); }
+  .body { color: hsl(var(--muted-foreground)); max-width: 34rem; }
+
+  /* ---------- Button (shadcn: default / outline / ghost-link, size default / sm) ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .75rem;
+    height: 3rem; padding: 0 1.5rem;
+    border: 1px solid transparent; border-radius: var(--radius);
+    font-family: var(--font-sans); font-size: .875rem; font-weight: 500; letter-spacing: .01em;
+    white-space: nowrap; cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+  .btn--default { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+  .btn--default:hover { background: hsl(var(--foreground)); }
+  .btn--outline { background: transparent; color: hsl(var(--foreground)); border-color: hsl(var(--foreground) / .32); }
+  .btn--outline:hover { border-color: hsl(var(--foreground)); background: hsl(var(--foreground) / .06); }
+  .btn--sm { height: 2.5rem; padding: 0 1rem; font-size: .8125rem; }
+  .btn__mark { width: 1.25rem; height: 1px; background: currentColor; flex: none; transition: width .25s ease; }
+  .btn:hover .btn__mark { width: 1.75rem; }
+
+  /* ---------- Badge (shadcn outline variant) ---------- */
+  .badge {
+    display: inline-flex; align-items: center; height: 1.5rem; padding: 0 .5rem;
+    border: 1px solid hsl(var(--border)); border-radius: var(--radius);
+    font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .08em;
+    color: hsl(var(--muted-foreground)); white-space: nowrap;
+  }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header-h);
+    border-bottom: 1px solid transparent;
+    transition: background-color .3s ease, border-color .3s ease;
+  }
+  .site-header.is-stuck { background: hsl(var(--background)); border-bottom-color: hsl(var(--border)); }
+  .site-header__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .wordmark { font-family: var(--font-display); font-size: 1.25rem; font-weight: 400; letter-spacing: -.01em; white-space: nowrap; }
+  .nav__list { display: flex; gap: clamp(1.25rem, 2.6vw, 2.75rem); }
+  .nav__link {
+    position: relative; display: inline-block; padding: .5rem 0;
+    font-size: .8125rem; font-weight: 500; letter-spacing: .02em; color: hsl(var(--muted-foreground));
+    transition: color .2s ease;
+  }
+  .nav__link::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: .25rem; height: 1px;
+    background: hsl(var(--primary)); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+  }
+  .nav__link:hover { color: hsl(var(--foreground)); }
+  .nav__link:hover::after { transform: scaleX(1); }
+  .header-actions { display: flex; align-items: center; gap: .5rem; }
+  .menu-btn { display: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; isolation: isolate;
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column;
+    background: transparent; /* the live 3D canvas sits behind this section */
+  }
+  /* Stand-in for the scene. Delete .scene-standin when the canvas is mounted. */
+  .scene-standin {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(ellipse 30% 46% at 71% 44%, hsl(var(--blue-light) / .20), transparent 70%),
+      radial-gradient(ellipse 46% 70% at 72% 48%, hsl(var(--blue) / .50), transparent 72%),
+      radial-gradient(ellipse 90% 80% at 84% 20%, hsl(var(--blue-deep) / .65), transparent 70%),
+      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(222 46% 5%) 60%, hsl(var(--background)) 100%);
+  }
+  .scene-standin::after { /* dust: static grain, inline data URI, no request */
+    content: ""; position: absolute; inset: 0; opacity: .09; mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .7  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .hero__rules { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .hero__rules .grid12 { height: 100%; }
+  .hero__rules span { border-left: 1px solid hsl(var(--blue-light) / .07); }
+  .hero__rules span:nth-child(1) { grid-column: 1; }
+  .hero__rules span:nth-child(2) { grid-column: 4; }
+  .hero__rules span:nth-child(3) { grid-column: 7; }
+  .hero__rules span:nth-child(4) { grid-column: 10; }
+
+  .hero__main { flex: 1; display: flex; align-items: flex-end; padding-top: calc(var(--header-h) + 3rem); padding-bottom: clamp(2.5rem, 6vh, 4.5rem); }
+  .hero__copy { grid-column: 1 / span 8; }
+  .hero__chapter { display: flex; align-items: center; gap: 1rem; margin-bottom: clamp(1.5rem, 3.5vh, 2.5rem); }
+  .hero__chapter::before { content: ""; width: 2.5rem; height: 1px; background: hsl(var(--primary)); }
+  .hero__title { font-size: clamp(2.25rem, 5.7vw + .85rem, 6.5rem); }
+  .hero__title span { display: block; white-space: nowrap; }
+  .hero__title span + span { color: hsl(214 60% 84%); }
+  .hero__position { margin-top: clamp(1.75rem, 4vh, 2.75rem); color: hsl(var(--foreground)); }
+  .hero__lede { margin-top: 1rem; max-width: 33rem; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: clamp(1.75rem, 4vh, 2.5rem); }
+
+  .hero__foot { border-top: 1px solid hsl(var(--blue-light) / .14); }
+  .hero__foot-in { display: flex; justify-content: space-between; align-items: center; gap: 1rem; height: 3.5rem; }
+  .hero__scroll { display: inline-flex; align-items: center; gap: .75rem; }
+  .hero__scroll i { display: block; width: 1px; height: 1.25rem; background: hsl(var(--primary)); }
+  .hero__disciplines { display: flex; gap: 1.5rem; }
+
+  /* ---------- Sections ---------- */
+  .section { position: relative; padding-block: clamp(5rem, 11vw, 10rem); border-top: 1px solid hsl(var(--border)); }
+  .section__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; margin-bottom: clamp(2.5rem, 6vw, 5rem); border-bottom: 1px solid hsl(var(--border)); }
+  .section__title { font-size: clamp(2rem, 3.4vw + .9rem, 4rem); }
+
+  /* Approach */
+  .approach { isolation: isolate; }
+  .approach::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(ellipse 70% 95% at 0% 62%, hsl(var(--blue-deep) / .85), transparent 72%),
+      radial-gradient(ellipse 34% 55% at 6% 72%, hsl(var(--blue) / .38), transparent 70%);
+  }
+  .approach__title { grid-column: 1 / span 9; font-size: clamp(2.125rem, 4.2vw + .9rem, 5rem); }
+  .approach__body { grid-column: 8 / span 5; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .approach__body p { font-size: 1.0625rem; color: hsl(214 24% 82%); }
+  .argument { grid-column: 1 / -1; margin-top: clamp(3.5rem, 7vw, 6.5rem); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid hsl(var(--blue-light) / .22); }
+  .argument li { padding: 1rem 1rem 0 0; border-left: 1px solid hsl(var(--blue-light) / .12); padding-left: 1rem; }
+  .argument li:first-child { border-left: 0; padding-left: 0; }
+  .argument__n { display: block; margin-bottom: 1.75rem; }
+  .argument__t { font-family: var(--font-display); font-size: 1.375rem; font-weight: 400; line-height: 1.15; letter-spacing: -.01em; }
+  .argument__d { margin-top: .5rem; font-size: .875rem; line-height: 1.5; color: hsl(var(--muted-foreground)); }
+
+  /* Capabilities — a ruled index, not cards */
+  .caps { isolation: isolate; }
+  .caps::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, hsl(var(--blue-deep) / .28), transparent 45%); }
+  .cap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: start; padding-block: clamp(1.75rem, 3vw, 2.75rem); border-bottom: 1px solid hsl(var(--border)); position: relative; }
+  .cap::before { content: ""; position: absolute; left: 0; top: -1px; width: 0; height: 1px; background: hsl(var(--blue-light)); transition: width .5s ease; }
+  .cap:hover::before { width: 100%; }
+  .cap__n { grid-column: 1 / span 1; padding-top: .7rem; }
+  .cap__name { grid-column: 2 / span 4; font-family: var(--font-display); font-weight: 300; font-size: clamp(1.625rem, 1.5vw + 1rem, 2.5rem); line-height: 1.08; letter-spacing: -.018em; }
+  .cap__desc { grid-column: 6 / span 4; padding-top: .5rem; color: hsl(214 24% 82%); }
+  .cap__desc em { display: block; font-style: normal; color: hsl(var(--muted-foreground)); margin-top: .5rem; }
+  .cap__list { grid-column: 10 / span 3; padding-top: .7rem; display: grid; gap: .4rem; }
+  .cap__list li { font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .06em; line-height: 1.5; color: hsl(var(--muted-foreground)); }
+
+  /* Selected work */
+  .work { isolation: isolate; }
+  .work::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 70% at 100% 34%, hsl(var(--blue-deep) / .85), transparent 72%),
+      radial-gradient(ellipse 26% 40% at 98% 40%, hsl(var(--blue) / .3), transparent 70%);
+  }
+  .work__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: baseline; padding-block: clamp(1.25rem, 2.2vw, 2rem); border-bottom: 1px solid hsl(var(--border)); transition: background-color .25s ease; }
+  .work__row:hover { background: linear-gradient(90deg, hsl(var(--blue) / .12), transparent 70%); }
+  .work__n { grid-column: 1 / span 1; }
+  .work__title { grid-column: 2 / span 5; font-family: var(--font-display); font-weight: 300; font-size: clamp(1.5rem, 1.2vw + 1rem, 2.25rem); line-height: 1.08; letter-spacing: -.018em; }
+  .work__desc { grid-column: 7 / span 4; color: hsl(var(--muted-foreground)); font-size: .9375rem; }
+  .work__status { grid-column: 11 / span 2; justify-self: end; }
+
+  /* Contact */
+  .contact { isolation: isolate; }
+  .contact::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(ellipse 55% 75% at 12% 100%, hsl(var(--blue) / .45), transparent 70%),
+      radial-gradient(ellipse 90% 70% at 30% 110%, hsl(var(--blue-deep) / .9), transparent 72%);
+  }
+  .contact__intro { grid-column: 1 / span 5; }
+  .contact__title { font-size: clamp(2.125rem, 3.4vw + .9rem, 4.25rem); }
+  .contact__intro .body { margin-top: 1.5rem; font-size: 1.0625rem; color: hsl(214 24% 82%); max-width: 28rem; }
+  .contact__form { grid-column: 7 / span 6; }
+
+  /* Form (shadcn Form / Label / Input / Select / Textarea patterns) */
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem var(--col-gap); }
+  .field { display: grid; gap: .5rem; align-content: start; }
+  .field--full { grid-column: 1 / -1; }
+  .field label { font-size: .8125rem; font-weight: 500; line-height: 1; display: flex; justify-content: space-between; gap: .5rem; }
+  .field label small { font-family: var(--font-mono); font-size: .6875rem; font-weight: 400; letter-spacing: .08em; color: hsl(var(--muted-foreground)); }
+  .input, .select, .textarea {
+    width: 100%; height: 2.75rem; padding: 0 .75rem;
+    background: hsl(var(--background) / .55); color: hsl(var(--foreground));
+    border: 1px solid hsl(var(--input)); border-radius: var(--radius);
+    font-family: var(--font-sans); font-size: 1rem; line-height: 1.4;
+    transition: border-color .2s ease, background-color .2s ease;
+  }
+  .textarea { height: auto; min-height: 8.5rem; padding: .625rem .75rem; resize: vertical; }
+  .select {
+    appearance: none; -webkit-appearance: none; padding-right: 2.25rem; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23aeb8c8' stroke-width='1.2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right .875rem center;
+  }
+  .select option { background: hsl(var(--popover)); color: hsl(var(--popover-foreground)); }
+  .input:hover, .select:hover, .textarea:hover { border-color: hsl(var(--foreground) / .5); }
+  .input:focus-visible, .select:focus-visible, .textarea:focus-visible {
+    outline: 2px solid hsl(var(--ring)); outline-offset: 2px; border-color: hsl(var(--ring));
+  }
+  .form__foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: .5rem; }
+  .form__status { font-size: .875rem; color: hsl(var(--muted-foreground)); min-height: 1.4em; }
+
+  /* Footer */
+  .site-footer { border-top: 1px solid hsl(var(--border)); padding-block: 2.5rem; }
+  .site-footer__in { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem 2.5rem; flex-wrap: wrap; }
+  .site-footer__meta { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .site-footer__meta span { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; color: hsl(var(--muted-foreground)); }
+}
+
+@layer utilities {
+  /* ---------- responsive (mobile-first overrides expressed as max-width for brevity) ---------- */
+  @media (max-width: 1023px) {
+    .hero__copy { grid-column: 1 / -1; }
+    .approach__title { grid-column: 1 / -1; }
+    .approach__body { grid-column: 5 / -1; }
+    .cap__name { grid-column: 2 / span 5; }
+    .cap__desc { grid-column: 7 / -1; }
+    .cap__list { grid-column: 7 / -1; grid-template-columns: 1fr 1fr; column-gap: 1rem; margin-top: .5rem; }
+    .work__title { grid-column: 2 / span 8; }
+    .work__status { grid-column: 10 / -1; }
+    .work__desc { grid-column: 2 / -1; margin-top: .4rem; }
+    .contact__intro { grid-column: 1 / -1; margin-bottom: 3rem; }
+    .contact__form { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 767px) {
+    :root { --header-h: 4rem; }
+    .menu-btn { display: inline-flex; }
+    .nav {
+      position: absolute; left: 0; right: 0; top: var(--header-h);
+      background: hsl(var(--background)); border-bottom: 1px solid hsl(var(--border));
+      display: none;
+    }
+    .js .nav.is-open, html:not(.js) .nav { display: block; }
+    .nav__list { flex-direction: column; gap: 0; padding: .5rem var(--gutter) 1rem; }
+    .nav__link { display: block; padding: .875rem 0; font-size: 1rem; border-bottom: 1px solid hsl(var(--border)); }
+    .nav__list li:last-child .nav__link { border-bottom: 0; }
+    .nav__link::after { display: none; }
+    .wordmark { font-size: 1.125rem; }
+    .btn--sm { padding: 0 .75rem; }
+
+    /* figure reads in the upper part, copy sits low */
+    .scene-standin {
+      background:
+        radial-gradient(ellipse 55% 26% at 60% 24%, hsl(var(--blue-light) / .20), transparent 70%),
+        radial-gradient(ellipse 85% 40% at 60% 26%, hsl(var(--blue) / .50), transparent 72%),
+        radial-gradient(ellipse 120% 55% at 80% 10%, hsl(var(--blue-deep) / .65), transparent 70%),
+        linear-gradient(180deg, hsl(var(--background)) 0%, hsl(222 46% 5%) 60%, hsl(var(--background)) 100%);
+    }
+    .hero__rules span:nth-child(2), .hero__rules span:nth-child(4) { display: none; }
+    .hero__main { padding-top: calc(var(--header-h) + 9rem); }
+    .hero__actions .btn { flex: 1 1 100%; }
+    .hero__disciplines { display: none; }
+
+    .approach__body { grid-column: 1 / -1; }
+    .argument { grid-template-columns: 1fr; }
+    .argument li, .argument li:first-child { display: grid; grid-template-columns: 2.5rem 1fr; padding: 1rem 0; border-left: 0; border-bottom: 1px solid hsl(var(--blue-light) / .12); }
+    .argument__n { margin: .35rem 0 0; grid-row: 1 / span 2; }
+
+    .section__head { flex-direction: column; gap: .75rem; }
+    .cap { row-gap: .75rem; }
+    .cap__n { grid-column: 1 / -1; padding-top: 0; }
+    .cap__name, .cap__desc, .cap__list { grid-column: 1 / -1; padding-top: 0; }
+    .cap__list { grid-template-columns: 1fr; margin-top: .25rem; }
+    .work__row { row-gap: .5rem; }
+    .work__n { grid-column: 1 / span 6; }
+    .work__status { grid-column: 7 / -1; grid-row: 1; }
+    .work__title, .work__desc { grid-column: 1 / -1; margin-top: 0; }
+
+    .form { grid-template-columns: 1fr; }
+    .form__foot .btn { width: 100%; }
+  }
+
+  /* ---------- motion ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .js [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+    .js [data-reveal].is-in { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- 1. Header -->
+<header class="site-header" id="top">
+  <div class="wrap site-header__in">
+    <a class="wordmark" href="#top" aria-label="Arjun Murali — home">Arjun Murali</a>
+
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#work">Work</a></li>
+        <li><a class="nav__link" href="#approach">Approach</a></li>
+        <li><a class="nav__link" href="#capabilities">Capabilities</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn--outline btn--sm" href="#contact">Discuss a Project</a>
+      <button class="btn btn--outline btn--sm menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 2. Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="scene-standin" aria-hidden="true"></div>
+    <div class="hero__rules" aria-hidden="true"><div class="wrap grid12"><span></span><span></span><span></span><span></span></div></div>
+
+    <div class="hero__main">
+      <div class="wrap grid12">
+        <div class="hero__copy">
+          <p class="label label--accent hero__chapter" data-reveal>I. The block</p>
+          <h1 class="display hero__title" id="hero-title" data-reveal style="--d:.08s">
+            <span>Made to measure.</span>
+            <span>Built to last.</span>
+          </h1>
+          <p class="label hero__position" data-reveal style="--d:.18s">Independent digital strategist &amp; full-stack solutions architect</p>
+          <p class="lede hero__lede" data-reveal style="--d:.24s">I work across strategy, engineering and creative technology to build digital products, intelligent systems and experiences that move businesses forward.</p>
+          <div class="hero__actions" data-reveal style="--d:.32s">
+            <a class="btn btn--default" href="#contact">Discuss a Project <span class="btn__mark" aria-hidden="true"></span></a>
+            <a class="btn btn--outline" href="#work">Explore Selected Work</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__foot">
+      <div class="wrap hero__foot-in">
+        <a class="label hero__scroll" href="#approach"><i aria-hidden="true"></i>Scroll</a>
+        <ul class="hero__disciplines" aria-label="Disciplines">
+          <li class="label">Strategy</li>
+          <li class="label">Engineering</li>
+          <li class="label">Creative technology</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Approach -->
+  <section class="section approach" id="approach" aria-labelledby="approach-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="label label--accent">II. The measure</p>
+        <p class="label">Approach</p>
+      </div>
+      <div class="grid12">
+        <h2 class="display approach__title" id="approach-title" data-reveal>Good technology begins with understanding the problem.</h2>
+        <div class="approach__body" data-reveal>
+          <p>Before anything is built, I want to know what the business is trying to achieve, who will use the thing, what it has to connect to, who will run it on an ordinary Tuesday, and how it earns its cost back. Those are not five separate documents. They are one argument, and the build is only as sound as its weakest line.</p>
+        </div>
+        <ol class="argument" aria-label="Five parts of one argument">
+          <li><span class="label argument__n">01</span><div><p class="argument__t">Objective</p><p class="argument__d">What the business needs to be true afterwards.</p></div></li>
+          <li><span class="label argument__n">02</span><div><p class="argument__t">User</p><p class="argument__d">Who touches it, and what they came to do.</p></div></li>
+          <li><span class="label argument__n">03</span><div><p class="argument__t">Architecture</p><p class="argument__d">What it is made of and what it joins to.</p></div></li>
+          <li><span class="label argument__n">04</span><div><p class="argument__t">Operations</p><p class="argument__d">Who keeps it running once I have left.</p></div></li>
+          <li><span class="label argument__n">05</span><div><p class="argument__t">Outcome</p><p class="argument__d">How the work pays for itself.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Capabilities -->
+  <section class="section caps" id="capabilities" aria-labelledby="cap-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="label label--accent">III. The tools</p>
+        <p class="label">Six disciplines, one pair of hands</p>
+      </div>
+      <h2 class="display section__title" id="cap-title" style="margin-bottom:clamp(2rem,4vw,3.5rem)">Capabilities</h2>
+
+      <ol style="border-top:1px solid hsl(var(--border))">
+        <li class="cap" data-reveal>
+          <span class="label cap__n">01</span>
+          <h3 class="cap__name">Digital strategy</h3>
+          <p class="cap__desc">For a business that knows it has to change but not in what order.<em>You get a plan that ranks what to build, what to buy and what to leave alone.</em></p>
+          <ul class="cap__list"><li>Digital transformation</li><li>Technology consulting</li><li>Product planning</li><li>Process analysis</li><li>Growth strategy</li></ul>
+        </li>
+        <li class="cap" data-reveal>
+          <span class="label cap__n">02</span>
+          <h3 class="cap__name">Full-stack engineering</h3>
+          <p class="cap__desc">For products that must work on the first day and still be maintainable years in.<em>Applications built end to end, from the data model to the deployment.</em></p>
+          <ul class="cap__list"><li>Web applications</li><li>Backend architecture</li><li>API development</li><li>Database architecture</li><li>SaaS development</li><li>Deployment &amp; infrastructure</li></ul>
+        </li>
+        <li class="cap" data-reveal>
+          <span class="label cap__n">03</span>
+          <h3 class="cap__name">Immersive digital experiences</h3>
+          <p class="cap__desc">For a product that is hard to feel through a flat page.<em>Interactive 3D and motion that let a visitor understand it by handling it.</em></p>
+          <ul class="cap__list"><li>3D websites</li><li>WebGL experiences</li><li>Interactive storytelling</li><li>Motion-driven interfaces</li><li>Product visualisation</li></ul>
+        </li>
+        <li class="cap" data-reveal>
+          <span class="label cap__n">04</span>
+          <h3 class="cap__name">Enterprise systems</h3>
+          <p class="cap__desc">For operations that run on spreadsheets, phone calls and memory.<em>Systems that keep orders, accounts and stock in one place that everyone trusts.</em></p>
+          <ul class="cap__list"><li>ERP architecture</li><li>Workflow automation</li><li>Accounting integrations</li><li>Data management</li><li>Process digitisation</li></ul>
+        </li>
+        <li class="cap" data-reveal>
+          <span class="label cap__n">05</span>
+          <h3 class="cap__name">Digital growth</h3>
+          <p class="cap__desc">For marketing spend that cannot be traced to a sale.<em>Campaigns planned and measured so each decision has a number behind it.</em></p>
+          <ul class="cap__list"><li>Performance marketing</li><li>Campaign strategy</li><li>Marketing analytics</li><li>Conversion optimisation</li><li>Brand positioning</li></ul>
+        </li>
+        <li class="cap" data-reveal>
+          <span class="label cap__n">06</span>
+          <h3 class="cap__name">Creative technology</h3>
+          <p class="cap__desc">For ideas that fall between a design studio and a development team.<em>Art direction and code handled together, so nothing is lost in the handover.</em></p>
+          <ul class="cap__list"><li>Digital art direction</li><li>Brand experiences</li><li>Creative development</li><li>Cinematic storytelling</li><li>Interactive product experiences</li></ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Selected work -->
+  <section class="section work" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="label label--accent">IV. The work</p>
+        <p class="label">Seven projects</p>
+      </div>
+      <h2 class="display section__title" id="work-title" style="margin-bottom:clamp(2rem,4vw,3.5rem)">Selected work</h2>
+
+      <ol style="border-top:1px solid hsl(var(--border))">
+        <li class="work__row" data-reveal>
+          <span class="label work__n">01</span>
+          <h3 class="work__title">AVVVS</h3>
+          <p class="work__desc">Ayurveda and healthcare digital ecosystem</p>
+          <span class="badge work__status">[status]</span>
+        </li>
+        <li class="work__row" data-reveal>
+          <span class="label work__n">02</span>
+          <h3 class="work__title">Gloveda Herbals</h3>
+          <p class="work__desc">D2C skincare and digital brand experience</p>
+          <span class="badge work__status">[status]</span>
+        </li>
+        <li class="work__row" data-reveal>
+          <span class="label work__n">03</span>
+          <h3 class="work__title">Latest Printing &amp; Publishing</h3>
+          <p class="work__desc">ERP and operational coordination</p>
+          <span class="badge work__status">[status]</span>
+        </li>
+        <li class="work__row" data-reveal>
+          <span class="label work__n">04</span>
+          <h3 class="work__title">Gloveda Experience</h3>
+          <p class="work__desc">Hospitality technology and business models</p>
+          <span class="badge work__status">[status]</span>
+        </li>
+        <li class="work__row" data-reveal>
+          <span class="label work__n">05</span>
+          <h3 class="work__title">Gloveda Revive</h3>
+          <p class="work__desc">Ayur-Medi cosmetic clinic website and admin panel</p>
+          <span class="badge work__status">[status]</span>
+        </li>
+        <li class="work__row" data-reveal>
+          <span class="label work__n">06</span>
+          <h3 class="work__title">Neelagiri Heritage</h3>
+          <p class="work__desc">Hospitality marketing and campaign execution</p>
+          <span class="badge work__status">[status]</span>
+        </li>
+        <li class="work__row" data-reveal>
+          <span class="label work__n">07</span>
+          <h3 class="work__title">Aura Hospitality / Citrine</h3>
+          <p class="work__desc">Professional experience</p>
+          <span class="badge work__status">[status]</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. Contact -->
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="label label--accent">V. The commission</p>
+        <p class="label">Contact</p>
+      </div>
+      <div class="grid12">
+        <div class="contact__intro">
+          <h2 class="display contact__title" id="contact-title">Have something worth building?</h2>
+          <p class="body">Whether you are developing a digital product, transforming an existing operation, or exploring a new digital experience, let's discuss what can be built.</p>
+        </div>
+
+        <form class="form contact__form" id="enquiry" novalidate aria-label="Project enquiry">
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input class="input" id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input class="input" id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field field--full">
+            <label for="f-company">Company <small>Optional</small></label>
+            <input class="input" id="f-company" name="company" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="f-type">Project type</label>
+            <select class="select" id="f-type" name="type" required>
+              <option value="" selected disabled>Select one</option>
+              <option>Digital strategy</option>
+              <option>Full-stack engineering</option>
+              <option>Immersive digital experience</option>
+              <option>Enterprise system</option>
+              <option>Digital growth</option>
+              <option>Creative technology</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-budget">Estimated budget <small>Optional</small></label>
+            <select class="select" id="f-budget" name="budget">
+              <option value="" selected>[ranges to be supplied]</option>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label for="f-desc">Project description</label>
+            <textarea class="textarea" id="f-desc" name="description" rows="5" required aria-describedby="f-desc-hint"></textarea>
+            <p class="label" id="f-desc-hint" style="letter-spacing:.08em;text-transform:none;font-size:.75rem">What it is, who it is for, and what has to be true when it is finished.</p>
+          </div>
+          <div class="form__foot">
+            <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+            <button class="btn btn--default" type="submit">Send enquiry <span class="btn__mark" aria-hidden="true"></span></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 7. Footer -->
+<footer class="site-footer">
+  <div class="wrap site-footer__in">
+    <a class="wordmark" href="#top">Arjun Murali</a>
+    <div class="site-footer__meta">
+      <span>[email]</span>
+      <span>[LinkedIn]</span>
+    </div>
+    <p class="label">Independent digital strategist &amp; full-stack solutions architect</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  // header: solid once the page leaves the top
+  var header = document.querySelector('.site-header');
+  function stick() { header.classList.toggle('is-stuck', window.scrollY > 24); }
+  stick(); window.addEventListener('scroll', stick, { passive: true });
+
+  // mobile menu (disclosure pattern)
+  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('primary-nav');
+  function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Close' : 'Menu';
+    if (open) header.classList.add('is-stuck'); else stick();
+  }
+  btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); } });
+
+  // reveals — plain geometry check (no observer dependency), then detach
+  var items = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]')), ticking = false;
+  function reveal() {
+    ticking = false;
+    var limit = window.innerHeight * 0.94;
+    items = items.filter(function (el) {
+      if (el.getBoundingClientRect().top < limit) { el.classList.add('is-in'); return false; }
+      return true;
+    });
+    if (!items.length) { window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); }
+  }
+  function queue() { if (!ticking) { ticking = true; requestAnimationFrame(reveal); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  reveal();
+  setTimeout(reveal, 300);
+
+  // prototype form: validates presence, sends nothing
+  var form = document.getElementById('enquiry'), status = document.getElementById('form-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var firstBad = null;
+    form.querySelectorAll('[required]').forEach(function (f) {
+      var bad = !f.value.trim() || (f.type === 'email' && !f.checkValidity());
+      f.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      f.style.borderColor = bad ? 'hsl(var(--primary))' : '';
+      if (bad && !firstBad) firstBad = f;
+    });
+    if (firstBad) { status.textContent = 'Please complete the marked fields.'; firstBad.focus(); }
+    else { status.textContent = 'Prototype only. Nothing has been sent.'; }
+  });
+})();
+</script>
+</body>
+</html>

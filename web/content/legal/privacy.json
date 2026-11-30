@@ -1,0 +1,88 @@
+{
+  "slug": "privacy",
+  "title": "Privacy policy",
+  "version": "0.1 (draft)",
+  "effective": "[[PLACEHOLDER: effective date]]",
+  "draft": true,
+  "intro": "This policy explains what personal data this website collects, why, and what you can do about it. The website is run by Arjun Murali, an independent consultant based in India.",
+  "sections": [
+    {
+      "h": "Who is responsible",
+      "p": [
+        "Arjun Murali is responsible for the personal data described here. Business name and address: [[PLACEHOLDER: legal name or trading name, and postal address]].",
+        "For any question about your data, or to make a request or complaint, write to [[PLACEHOLDER: contact email]]."
+      ]
+    },
+    {
+      "h": "What is collected, and why",
+      "p": [
+        "The website collects personal data in two ways only."
+      ],
+      "list": [
+        "Enquiry form. When you send an enquiry you give your name, your email address, the project type, a project description, and, if you choose, your company and an estimated budget. This is used only to read your enquiry, reply to it, and discuss possible work with you. You give it by choice, and sending the form is your consent to that use.",
+        "Server logs. The company that hosts the website records technical details of each request, such as IP address, browser type, the page requested and the time. This is used to keep the website running and secure."
+      ]
+    },
+    {
+      "h": "What is not collected",
+      "list": [
+        "No analytics or advertising trackers are used.",
+        "No cookies are set, and nothing is saved in your browser’s storage.",
+        "Fonts are served from this website, not from a third party.",
+        "The 3D scene is drawn in your browser. It sends nothing about you anywhere."
+      ]
+    },
+    {
+      "h": "Who receives your data",
+      "p": [
+        "Your data is not sold and is not used for advertising. It is passed only to the service providers needed to run the website and receive enquiries:"
+      ],
+      "list": [
+        "Website hosting: [[PLACEHOLDER: hosting provider and the region where it stores data]].",
+        "Enquiry delivery: [[PLACEHOLDER: email or form service that delivers enquiries, and its region]]."
+      ],
+      "after": [
+        "These providers may process data outside India. Data may also be disclosed where the law requires it."
+      ]
+    },
+    {
+      "h": "How long it is kept",
+      "list": [
+        "Enquiries: [[PLACEHOLDER: retention period for enquiries that do not lead to work]]. If an enquiry leads to an engagement, the correspondence is kept for as long as the engagement and any legal record-keeping duty requires.",
+        "Server logs: [[PLACEHOLDER: log retention period set by the hosting provider]]."
+      ]
+    },
+    {
+      "h": "Your choices and rights",
+      "p": [
+        "You can ask to see a summary of the personal data held about you, to have it corrected, or to have it erased, and you can withdraw your consent at any time. Withdrawing consent does not affect what was done before you withdrew it. Under Indian law you can also nominate someone to exercise these rights for you.",
+        "To do any of this, write to [[PLACEHOLDER: contact email]]. You will get a reply within [[PLACEHOLDER: response time]].",
+        "If you are in the European Union or the United Kingdom, you have the rights given by the GDPR, including the right to object, to restrict processing, to receive a copy of your data, and to complain to your data protection authority."
+      ]
+    },
+    {
+      "h": "Complaints",
+      "p": [
+        "If you are unhappy with how your data has been handled, write first to [[PLACEHOLDER: grievance contact name and email]]. If the matter is not resolved, you may complain to the Data Protection Board of India once it is receiving complaints."
+      ]
+    },
+    {
+      "h": "Children",
+      "p": [
+        "This website is meant for businesses and professionals. It is not directed at anyone under 18, and enquiries from children are not knowingly accepted."
+      ]
+    },
+    {
+      "h": "Security",
+      "p": [
+        "Reasonable steps are taken to protect enquiries from loss and from access by anyone who should not see them. No method of sending or storing data is completely secure."
+      ]
+    },
+    {
+      "h": "Changes to this policy",
+      "p": [
+        "If this policy changes, the new version will be posted on this page with a new date. If a change affects how an enquiry you have already sent is used, you will be told by email."
+      ]
+    }
+  ]
+}

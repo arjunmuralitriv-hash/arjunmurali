@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo concepts — Arjun Murali</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Hanken+Grotesk:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --void:#03050A; --ink:#060A14; --s1:#0A1120; --s2:#0F1A30; --blue:#1E56E0; --blue3:#5B92FF; --accent:#FFC56B; --text:#E9EEF8; --soft:#B4C3E0; --muted:#8C9AB5; --rule:rgba(233,238,248,.14);
+    --display:"Shippori Mincho",Georgia,serif; --body:"Hanken Grotesk",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,Consolas,monospace; }
+  * { box-sizing: border-box; } body { margin: 0; background: var(--ink); color: var(--text); font: 400 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  i, em { font-style: normal; }
+  .wrap { max-width: 78rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3.5rem); }
+  header { padding: 5rem 0 3rem; border-bottom: 1px solid var(--rule); }
+  .label { font: 400 .6875rem/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+  .label b { font-weight: 400; color: var(--accent); }
+  h1 { font: 500 clamp(2.5rem, 6vw, 5.5rem)/1 var(--display); letter-spacing: -.035em; margin: 1rem 0 1.25rem; }
+  h1 span { color: var(--soft); font-weight: 400; }
+  header p { max-width: 40rem; color: var(--soft); margin: 0; }
+  section { padding: 4rem 0; border-bottom: 1px solid var(--rule); }
+  .head { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1.5rem; align-items: baseline; margin-bottom: 2rem; }
+  .head h2 { font: 500 clamp(1.75rem, 3vw, 2.75rem)/1.05 var(--display); letter-spacing: -.03em; margin: 0; }
+  .head p { margin: .6rem 0 0; color: var(--soft); max-width: 44rem; }
+  .pick { display: inline-block; margin-left: .75rem; padding: .2rem .6rem; border-radius: 99px; background: var(--accent); color: var(--ink); font: 500 .625rem/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; vertical-align: middle; }
+  .board { display: grid; grid-template-columns: 1.15fr 1.4fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 1.25rem; overflow: hidden; }
+  .cell { background: radial-gradient(120% 120% at 60% 120%, #12348A 0%, #0B1F4D 30%, #060A14 68%); min-height: 19rem; display: grid; place-items: center; padding: 2rem; position: relative; }
+  .cell--flat { background: var(--s1); } .cell--light { background: #E9EEF8; color: var(--ink); } .cell--accent { background: var(--accent); color: var(--ink); }
+  .cell > .label { position: absolute; left: 1.25rem; top: 1rem; } .cell--light > .label, .cell--accent > .label { color: rgba(6,10,20,.6); }
+  .mark { width: min(11rem, 60%); height: auto; display: block; } .mark--s { width: 4.25rem; }
+  .lock { display: flex; align-items: center; gap: 1.1rem; }
+  .lock .mark { width: 3.6rem; flex: none; }
+  .lock__name { font: 500 1.9rem/1 var(--display); letter-spacing: -.02em; white-space: nowrap; }
+  .lock__role { display: block; margin-top: .5rem; font: 400 .5625rem/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+  .stack { display: grid; gap: 1.75rem; justify-items: center; }
+  .sizes { display: flex; align-items: flex-end; gap: 1.5rem; } .sizes figure { margin: 0; display: grid; gap: .5rem; justify-items: center; }
+  .sizes figcaption { font: 400 .5625rem/1 var(--mono); letter-spacing: .1em; color: var(--muted); }
+  .split { display: grid; grid-template-rows: 1fr 1fr; gap: 1px; background: var(--rule); padding: 0; } .split > div { display: grid; place-items: center; padding: 1.25rem; position: relative; }
+  footer { padding: 3rem 0 5rem; color: var(--muted); font-size: .875rem; } footer p { max-width: 46rem; }
+  @media (max-width: 900px) { .board { grid-template-columns: 1fr; } .head { grid-template-columns: 1fr; gap: .5rem; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="label"><b>Identity</b> · four directions · 30 November 2026</p>
+  <h1>A mark for <span>Arjun Murali.</span></h1>
+  <p>Four original marks drawn from the site's own ideas: measuring before making, dust that becomes stone, the pointed arch, and the maker's seal. Each is shown large, locked up with the name, at small sizes, and on light and accent grounds. The name is set in Shippori Mincho, the site's headline face.</p>
+</div></header>
+<main class="wrap" id="out"></main>
+<footer><div class="wrap">
+  <p>These are drawings for a decision, not final artwork. The chosen mark still needs: optical corrections at small sizes, the name converted to outlines, a clear-space rule, and export as SVG, PNG and a favicon set. I have not searched trade mark registers, so I cannot say whether a similar mark is already registered.</p>
+</div></footer>
+
+<script>
+// Each mark is drawn in a 100 × 100 box and uses currentColor, so one drawing serves every ground.
+const P = (x, w, s, base) => `M${x - w} ${base}V${s}A${2 * w} ${2 * w} 0 0 1 ${x} ${(s - w * Math.sqrt(3)).toFixed(2)}A${2 * w} ${2 * w} 0 0 1 ${x + w} ${s}V${base}`;
+const dots = (() => { let o = ''; for (let y = 14; y < 92; y += 3.6) for (let x = 50; x < 96; x += 3.6) { const t = (x - 50) / 46, r = 1.5 * (1 - t) ** 1.2 * (0.55 + 0.45 * Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453 % 1)); if (r > 0.18) o += `<circle cx="${(x + (Math.sin(y * 3.1 + x) * 0.9) * t).toFixed(1)}" cy="${(y + Math.cos(x * 2.3 + y) * 0.9 * t).toFixed(1)}" r="${r.toFixed(2)}"/>`; } return o; })();
+const MARKS = {
+  dividers: { n: '01', name: 'The dividers', pick: true,
+    why: 'The letter A drawn as a pair of dividers, the tool a sculptor uses to carry a measurement from the model to the stone. It says "made to measure" without a word, it is one continuous idea, and it survives at favicon size.',
+    svg: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M22 90 46.6 24.5M78 90 53.4 24.5"/><path d="M33.4 60.5Q50 70.5 66.6 60.5" stroke-width="3.2"/><circle cx="50" cy="17" r="6.4" stroke-width="3.6"/><circle cx="50" cy="17" r="1.6" fill="currentColor" stroke="none"/></svg>` },
+  arcade: { n: '02', name: 'The arcade',
+    why: 'A and M as three pointed arches: one with a tie-bar for the A, a twin pair for the M. It belongs to the gothic hall that closes the film. It is the most architectural of the four and the least legible as initials at first glance.',
+    svg: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="6"><path d="${P(25, 17, 54, 90)}"/><path d="M8 66H42" stroke-width="3.4"/><path d="${P(61, 11, 43.6, 90)}"/><path d="${P(83, 11, 43.6, 90)}"/></svg>` },
+  seal: { n: '03', name: 'The seal',
+    why: 'A square maker\'s seal, as stamped on a finished piece, with A and M cut as one continuous stroke that shares a stem. It is the most compact and the best favicon. It is also the most conventional idea of the four.',
+    svg: `<svg viewBox="0 0 100 100"><rect x="3" y="3" width="94" height="94" rx="9" fill="currentColor"/><path d="M17 78 33 24 49.5 78M22.6 59H43.6M49.5 78V24L67 56 84.5 24V78" fill="none" stroke="var(--cut, #060A14)" stroke-width="5.6" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="butt"/></svg>` },
+  dust: { n: '04', name: 'Dust to stone',
+    why: 'The A is solid on one side and still dust on the other: the idea, and the made thing. It is the most direct picture of the site\'s film. The dust half disappears at small sizes, so it needs a solid companion for favicons and stamps.',
+    svg: `<svg viewBox="0 0 100 100"><defs><clipPath id="cA"><path d="M50 10 16 92H26.5L34.2 72.5H65.8L73.5 92H84ZM37.6 63.5 50 31.5 62.4 63.5Z" clip-rule="evenodd"/></clipPath></defs><g clip-path="url(#cA)" fill="currentColor"><rect x="0" y="0" width="50" height="100"/>${dots}</g></svg>` }
+};
+const tag = (k, cls = '') => MARKS[k].svg.replace('<svg ', `<svg class="mark ${cls}" role="img" aria-label="${MARKS[k].name} mark" `);
+const lock = k => `<div class="lock">${tag(k)}<div><span class="lock__name">Arjun Murali</span><span class="lock__role">Strategy · Engineering · Creative technology</span></div></div>`;
+document.getElementById('out').innerHTML = Object.keys(MARKS).map(k => { const m = MARKS[k]; return `
+<section>
+  <div class="head"><p class="label"><b>${m.n}</b></p><div><h2>${m.name}${m.pick ? '<span class="pick">My pick</span>' : ''}</h2><p>${m.why}</p></div></div>
+  <div class="board">
+    <div class="cell"><p class="label">Mark</p>${tag(k)}</div>
+    <div class="cell cell--flat"><p class="label">With the name</p><div class="stack">${lock(k)}
+      <div class="sizes">${[64, 32, 16].map(s => `<figure><span style="width:${s}px;display:block;color:${k === 'seal' ? 'var(--accent)' : 'var(--text)'}">${tag(k).replace('class="mark ', 'style="width:100%" class="mark ')}</span><figcaption>${s}px</figcaption></figure>`).join('')}</div></div></div>
+    <div class="cell split"><div class="cell--light" style="--cut:#E9EEF8">${lock(k)}</div><div class="cell--accent" style="--cut:#FFC56B">${tag(k, 'mark--s')}</div></div>
+  </div>
+</section>`; }).join('');
+// the seal sits in the accent on dark grounds
+document.querySelectorAll('section:nth-of-type(3) .mark').forEach(s => { if (!s.closest('.cell--light, .cell--accent')) s.style.color = 'var(--accent)'; });
+</script>
+</body>
+</html>

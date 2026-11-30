@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arjun Murali — Digital strategist &amp; full-stack solutions architect</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta name="description" content="Independent digital strategist and full-stack solutions architect working across strategy, engineering and creative technology.">
+<meta name="color-scheme" content="dark">
+<!-- accent comparison: add ?accent=vermilion to the address -->
+<script>(function(d){d.classList.add('js');if(new URLSearchParams(location.search).get('accent')==='vermilion')d.setAttribute('data-accent','vermilion');})(document.documentElement);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="./site.css" rel="stylesheet">
+<link href="./motion.css" rel="stylesheet">
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- the room (light), the real-time scene, and a vignette: all fixed behind the page -->
+<div class="room" aria-hidden="true"></div>
+<canvas class="scene" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<p class="fail" id="fail" role="status"></p>
+
+<header class="site-header" id="top">
+  <div class="wrap site-header__in">
+    <a class="wordmark" href="#top" aria-label="Arjun Murali — home"><svg class="wordmark__mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M13 2L16 2L16 9.36L12.89 17L16 17L16 21L11.26 21L8 29L2 29Z"/><path d="M19 2h1v1h-1ZM18 3h2v1h-2ZM19 4h1v1h-1ZM19 5h1v1h-1ZM19 6h1v1h-1ZM18 7h3v1h-3ZM18 9h2v1h-2ZM17 10h1v1h-1ZM20 10h1v1h-1ZM17 11h1v1h-1ZM20 11h1v1h-1ZM17 12h1v1h-1ZM20 12h1v1h-1ZM17 13h1v1h-1ZM20 13h1v1h-1ZM18 14h2v1h-2ZM19 16h1v1h-1ZM18 17h2v1h-2ZM19 18h1v1h-1ZM19 19h1v1h-1ZM19 20h1v1h-1ZM18 21h3v1h-3ZM23 16h2v1h-2ZM22 17h1v1h-1ZM25 17h1v1h-1ZM22 18h1v1h-1ZM25 18h1v1h-1ZM22 19h1v1h-1ZM25 19h1v1h-1ZM22 20h1v1h-1ZM25 20h1v1h-1ZM23 21h2v1h-2ZM23 23h2v1h-2ZM22 24h1v1h-1ZM25 24h1v1h-1ZM22 25h1v1h-1ZM25 25h1v1h-1ZM22 26h1v1h-1ZM25 26h1v1h-1ZM22 27h1v1h-1ZM25 27h1v1h-1ZM23 28h2v1h-2ZM29 23h1v1h-1ZM28 24h2v1h-2ZM29 25h1v1h-1ZM29 26h1v1h-1ZM29 27h1v1h-1ZM28 28h3v1h-3Z"/></svg></a>
+
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#approach">Approach</a></li>
+        <li><a class="nav__link" href="#capabilities">Capabilities</a></li>
+        <li><a class="nav__link" href="#process">Process</a></li>
+        <li><a class="nav__link" href="#expertise">Expertise</a></li>
+        <li><a class="nav__link" href="#work">Work</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn--outline btn--sm" href="#enquiry">Discuss a Project</a>
+      <button class="btn btn--outline btn--sm menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 0 · Hero -->
+  <section class="hero" data-scene="0" aria-labelledby="hero-title">
+    <div class="hero__rules" aria-hidden="true"><div class="wrap grid12 rules"><span></span><span></span><span></span><span></span></div></div>
+
+    <div class="hero__main">
+      <div class="wrap grid12">
+        <h1 class="display hero__title" id="hero-title" data-reveal>
+          <span>Made to measure.</span>
+          <span class="soft">Built to last.</span>
+        </h1>
+        <div class="hero__row">
+          <p class="chapter" data-reveal style="--d:.1s"><span class="chapter__n">I.</span><span class="chapter__t">The idea</span></p>
+          <div class="hero__copy" data-reveal style="--d:.16s">
+            <p class="label hero__position">Independent digital strategist &amp; full-stack solutions architect</p>
+            <p class="lede hero__lede">I work across strategy, engineering and creative technology to build digital products, intelligent systems and experiences that move businesses forward.</p>
+          </div>
+          <div class="hero__actions" data-reveal style="--d:.24s">
+            <a class="btn btn--default" href="#enquiry">Discuss a Project <span class="btn__mark" aria-hidden="true"></span></a>
+            <a class="btn btn--outline" href="#work">Explore Selected Work</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__foot">
+      <div class="wrap hero__foot-in">
+        <a class="label hero__scroll" href="#approach"><i aria-hidden="true"></i>Scroll</a>
+        <ul class="hero__disciplines" aria-label="Disciplines">
+          <li class="label">Strategy</li>
+          <li class="label">Engineering</li>
+          <li class="label">Creative technology</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 · Approach — figure on the right, copy on the left -->
+  <section class="section section--pin approach" id="approach" data-scene="1" aria-labelledby="approach-title">
+    <div class="pin">
+      <div class="wrap grid12">
+        <p class="chapter"><span class="chapter__n">II.</span><span class="chapter__t">The figure inside</span></p>
+        <div class="col--left">
+          <h2 class="display approach__title" id="approach-title">Good technology begins <span class="soft">with understanding</span> the problem.</h2>
+          <p class="body approach__body">Before anything is built, I want to know what the business is trying to achieve, who will use the thing, what it has to connect to, who will run it on an ordinary Tuesday, and how it earns its cost back. They are one argument, and the build is only as sound as its weakest line.</p>
+          <ol class="argument" aria-label="Five parts of one argument">
+            <li><span class="label label--accent">01</span><p class="argument__t">Objective</p><p class="argument__d">What the business needs to be true afterwards.</p></li>
+            <li><span class="label label--accent">02</span><p class="argument__t">User</p><p class="argument__d">Who touches it, and what they came to do.</p></li>
+            <li><span class="label label--accent">03</span><p class="argument__t">Architecture</p><p class="argument__d">What it is made of and what it joins to.</p></li>
+            <li><span class="label label--accent">04</span><p class="argument__t">Operations</p><p class="argument__d">Who keeps it running once I have left.</p></li>
+            <li><span class="label label--accent">05</span><p class="argument__t">Outcome</p><p class="argument__d">How the work pays for itself.</p></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Capabilities — figure on the left, the index on the right. data-hold: the measure stays while the rows scroll -->
+  <section class="section section--flow section--right capabilities" id="capabilities" data-scene="2" data-hold aria-labelledby="cap-title">
+    <div class="wrap grid12">
+      <p class="chapter"><span class="chapter__n">III.</span><span class="chapter__t">The measure</span></p>
+      <div class="col--right">
+        <div class="section__head">
+          <h2 class="display section__title" id="cap-title">Capabilities.</h2>
+          <p class="label">Six disciplines,<br>one pair of hands</p>
+        </div>
+        <ol class="capabilities__list">
+          <li class="capability" data-reveal>
+            <span class="label capability__n">01</span>
+            <h3 class="capability__name">Digital strategy</h3>
+            <p class="capability__desc">For a business that knows it has to change but not in what order.<em>You get a plan that ranks what to build, what to buy and what to leave alone.</em></p>
+            <ul class="capability__list"><li>Digital transformation</li><li>Technology consulting</li><li>Product planning</li><li>Process analysis</li><li>Growth strategy</li></ul>
+          </li>
+          <li class="capability" data-reveal>
+            <span class="label capability__n">02</span>
+            <h3 class="capability__name">Full-stack engineering</h3>
+            <p class="capability__desc">For products that must work on the first day and still be maintainable years in.<em>Applications built end to end, from the data model to the deployment.</em></p>
+            <ul class="capability__list"><li>Web applications</li><li>Backend architecture</li><li>API development</li><li>Database architecture</li><li>SaaS development</li><li>Deployment &amp; infrastructure</li></ul>
+          </li>
+          <li class="capability" data-reveal>
+            <span class="label capability__n">03</span>
+            <h3 class="capability__name">Immersive digital experiences</h3>
+            <p class="capability__desc">For a product that is hard to feel through a flat page.<em>Interactive 3D and motion that let a visitor understand it by handling it.</em></p>
+            <ul class="capability__list"><li>3D websites</li><li>WebGL experiences</li><li>Interactive storytelling</li><li>Motion-driven interfaces</li><li>Product visualisation</li></ul>
+          </li>
+          <li class="capability" data-reveal>
+            <span class="label capability__n">04</span>
+            <h3 class="capability__name">Enterprise systems</h3>
+            <p class="capability__desc">For operations that run on spreadsheets, phone calls and memory.<em>Systems that keep orders, accounts and stock in one place that everyone trusts.</em></p>
+            <ul class="capability__list"><li>ERP architecture</li><li>Workflow automation</li><li>Accounting integrations</li><li>Data management</li><li>Process digitisation</li></ul>
+          </li>
+          <li class="capability" data-reveal>
+            <span class="label capability__n">05</span>
+            <h3 class="capability__name">Digital growth</h3>
+            <p class="capability__desc">For marketing spend that cannot be traced to a sale.<em>Campaigns planned and measured so each decision has a number behind it.</em></p>
+            <ul class="capability__list"><li>Performance marketing</li><li>Campaign strategy</li><li>Marketing analytics</li><li>Conversion optimisation</li><li>Brand positioning</li></ul>
+          </li>
+          <li class="capability" data-reveal>
+            <span class="label capability__n">06</span>
+            <h3 class="capability__name">Creative technology</h3>
+            <p class="capability__desc">For ideas that fall between a design studio and a development team.<em>Art direction and code handled together, so nothing is lost in the handover.</em></p>
+            <ul class="capability__list"><li>Digital art direction</li><li>Brand experiences</li><li>Creative development</li><li>Cinematic storytelling</li><li>Interactive product experiences</li></ul>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · How I work — figure on the right. The anchor sits early so all six steps light while the list is pinned -->
+  <section class="section section--pin process" id="process" data-scene="3" style="min-height:220vh" aria-labelledby="process-title">
+    <i class="anchor" data-anchor style="top:36%" aria-hidden="true"></i>
+    <div class="pin">
+      <div class="wrap grid12">
+        <p class="chapter"><span class="chapter__n">IV.</span><span class="chapter__t">The carving</span></p>
+        <div class="col--left-narrow">
+          <h2 class="display section__title" id="process-title">How <span class="soft">I work.</span></h2>
+          <ul class="steps">
+            <li><b>01</b><span>Discover</span><em>The business, users, objectives and constraints.</em></li>
+            <li><b>02</b><span>Strategise</span><em>The solution, priorities, architecture and scope.</em></li>
+            <li><b>03</b><span>Design</span><em>The experience, interface and technical blueprint.</em></li>
+            <li><b>04</b><span>Engineer</span><em>The application, integrations and infrastructure.</em></li>
+            <li><b>05</b><span>Validate</span><em>Functionality, performance, accessibility and reliability.</em></li>
+            <li><b>06</b><span>Deploy</span><em>Release and operational handover.</em></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Technical expertise — close on the finished figure, right -->
+  <section class="section section--pin expertise" id="expertise" data-scene="4" aria-labelledby="expertise-title">
+    <div class="pin">
+      <div class="wrap grid12">
+        <p class="chapter"><span class="chapter__n">V.</span><span class="chapter__t">The finish</span></p>
+        <div class="col--left-narrow">
+          <h2 class="display section__title" id="expertise-title">Technical <span class="soft">expertise.</span></h2>
+          <ul class="stack">
+            <li><b>Frontend</b><span>Next.js, React, TypeScript, Tailwind CSS, React Three Fiber, Three.js</span></li>
+            <li><b>Motion and 3D</b><span>GSAP, ScrollTrigger, Blender, GLTF, WebGL</span></li>
+            <li><b>Backend and data</b><span>Laravel, Node.js, Prisma, Supabase, SQL Server, REST APIs, Shopify Storefront API</span></li>
+            <li><b>Infrastructure</b><span>GitHub, Vercel, Linux, Hostinger, deployment and CI workflows</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Selected work — a pause in the story: the figure is a dim silhouette at the right, the list owns the screen -->
+  <section class="section section--pin work" id="work" data-scene="5" data-hold aria-labelledby="work-title">
+    <div class="pin">
+      <div class="wrap grid12">
+        <p class="chapter"><span class="chapter__n">VI.</span><span class="chapter__t">The gallery</span></p>
+        <div class="col--wide">
+          <div class="section__body">
+            <div class="section__head">
+              <h2 class="display section__title" id="work-title">Selected <span class="soft">work.</span></h2>
+              <p class="label">Five projects</p>
+            </div>
+            <ol>
+              <li class="work__row" data-logo="./assets/logos/avvvs-sheet.svg" data-crop="0.11,0.18,0.39,0.32"><span class="label work__n">01</span><h3 class="work__title"><a href="./work/avvvs.html">AVVVS</a></h3><p class="work__desc">Ayurveda and healthcare digital ecosystem</p><span class="badge work__status">[status]</span></li>
+              <li class="work__row" data-logo="./assets/logos/gloveda-herbals.png"><span class="label work__n">02</span><h3 class="work__title"><a href="./work/gloveda-herbals.html">Gloveda Herbals</a></h3><p class="work__desc">D2C skincare and digital brand experience</p><span class="badge work__status">[status]</span></li>
+              <li class="work__row" data-logo="./assets/logos/latest-printing-erp.png"><span class="label work__n">03</span><h3 class="work__title"><a href="./work/latest-printing-erp.html">Latest Printing &amp; Publishing</a></h3><p class="work__desc">ERP and operational coordination</p><span class="badge work__status">[status]</span></li>
+              <li class="work__row" data-logo="./assets/logos/gloveda-revive.png"><span class="label work__n">04</span><h3 class="work__title"><a href="./work/gloveda-revive.html">Gloveda Revive</a></h3><p class="work__desc">Ayur-Medi cosmetic clinic website and admin panel</p><span class="badge work__status">[status]</span></li>
+              <li class="work__row" data-logo="./assets/logos/neelagiri-heritage.png" data-crop="0.12,0.11,0.75,0.5"><span class="label work__n">05</span><h3 class="work__title"><a href="./work/neelagiri-heritage.html">Neelagiri Heritage</a></h3><p class="work__desc">Hotel website and booking engine integration</p><span class="badge work__status">[status]</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Contact — the building first; the form follows on a solid surface -->
+  <section class="section contact" id="contact" data-scene="6" aria-labelledby="contact-title">
+    <div class="contact__view" data-anchor>
+      <div class="pin">
+        <div class="wrap grid12">
+          <p class="chapter"><span class="chapter__n">VII.</span><span class="chapter__t">The building</span></p>
+          <div class="contact__intro">
+            <h2 class="display contact__title" id="contact-title">Have something <span class="soft">worth building?</span></h2>
+            <p class="body">Whether you are developing a digital product, transforming an existing operation, or exploring a new digital experience, let's discuss what can be built.</p>
+            <a class="btn btn--default" href="#enquiry">Discuss a Project <span class="btn__mark" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="panel contact__panel grid12" id="enquiry">
+        <div class="contact__aside">
+          <p class="label label--accent">Project enquiry</p>
+          <h3>Tell me what needs to be built.</h3>
+          <p>Six fields. Company and budget are optional.</p>
+        </div>
+
+        <form class="form contact__form" id="enquiry-form" novalidate aria-label="Project enquiry">
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input class="input" id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input class="input" id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field field--full">
+            <label for="f-company">Company <small>Optional</small></label>
+            <input class="input" id="f-company" name="company" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="f-type">Project type</label>
+            <select class="select" id="f-type" name="type" required>
+              <option value="" selected disabled>Select one</option>
+              <option>Digital strategy</option>
+              <option>Full-stack engineering</option>
+              <option>Immersive digital experience</option>
+              <option>Enterprise system</option>
+              <option>Digital growth</option>
+              <option>Creative technology</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-budget">Estimated budget <small>Optional</small></label>
+            <select class="select" id="f-budget" name="budget">
+              <option value="" selected>[ranges to be supplied]</option>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label for="f-desc">Project description</label>
+            <textarea class="textarea" id="f-desc" name="description" rows="5" required aria-describedby="f-desc-hint"></textarea>
+            <p class="field__hint" id="f-desc-hint">What it is, who it is for, and what has to be true when it is finished.</p>
+          </div>
+          <div class="form__foot">
+            <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+            <button class="btn btn--default" type="submit">Send enquiry <span class="btn__mark" aria-hidden="true"></span></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="colophon" aria-labelledby="footer-call">
+  <div class="wrap">
+    <div class="footer__top grid12">
+      <p class="chapter" data-reveal><span class="chapter__n">Fin.</span><span class="chapter__t">The next piece</span></p>
+      <div class="footer__lead">
+        <h2 class="display footer__call" id="footer-call">Start with <span class="soft">the problem.</span></h2>
+        <p class="body footer__note" data-reveal style="--d:.1s">Tell me what the business needs to be true when the work is finished. The rest follows from that.</p>
+      </div>
+      <div class="footer__actions" data-reveal style="--d:.18s">
+        <a class="btn btn--default" href="#enquiry">Discuss a Project <span class="btn__mark" aria-hidden="true"></span></a>
+        <a class="btn btn--outline" href="#top">Back to top</a>
+      </div>
+    </div>
+
+    <div class="footer__grid grid12">
+      <nav class="footer__col" aria-label="Sections" data-reveal>
+        <h3 class="label label--accent">Index</h3>
+        <ul>
+          <li><a href="#approach"><b>01</b>Approach</a></li>
+          <li><a href="#capabilities"><b>02</b>Capabilities</a></li>
+          <li><a href="#process"><b>03</b>Process</a></li>
+          <li><a href="#expertise"><b>04</b>Expertise</a></li>
+          <li><a href="#work"><b>05</b>Selected work</a></li>
+          <li><a href="#contact"><b>06</b>Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Selected work" data-reveal style="--d:.06s">
+        <h3 class="label label--accent">Selected work</h3>
+        <ul>
+          <li><a href="./work/avvvs.html"><b>01</b>AVVVS</a></li>
+          <li><a href="./work/gloveda-herbals.html"><b>02</b>Gloveda Herbals</a></li>
+          <li><a href="./work/latest-printing-erp.html"><b>03</b>Latest Printing &amp; Publishing</a></li>
+          <li><a href="./work/gloveda-revive.html"><b>04</b>Gloveda Revive</a></li>
+          <li><a href="./work/neelagiri-heritage.html"><b>05</b>Neelagiri Heritage</a></li>
+        </ul>
+      </nav>
+      <div class="footer__col" data-reveal style="--d:.12s">
+        <h3 class="label label--accent">Contact</h3>
+        <ul>
+          <li><span class="footer__ph">[email]</span></li>
+          <li><span class="footer__ph">[LinkedIn]</span></li>
+          <li><a href="#enquiry">Project enquiry form</a></li>
+        </ul>
+      </div>
+      <div class="footer__col footer__col--wide" data-reveal style="--d:.18s">
+        <h3 class="label label--accent">Colophon</h3>
+        <dl class="footer__colophon">
+          <div><dt>Type</dt><dd>Shippori Mincho, Hanken Grotesk, Geist Mono</dd></div>
+          <div><dt>Scene</dt><dd>Drawn live in the browser. Nothing on this page is a video.</dd></div>
+          <div><dt>Figure</dt><dd>Terpsichore Lyran, from the Cleveland Museum of Art's open-access scan, 1968.212</dd></div>
+          <div><dt>In dust</dt><dd>Giuliano de' Medici, after Michelangelo, from a cast scanned by SMK, the National Gallery of Denmark</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__mark footer__mark--logo" aria-hidden="true" data-reveal></div>
+
+  <div class="wrap footer__base">
+    <p class="label">&copy; 2026 Arjun Murali</p>
+    <p class="label footer__motto">Made to measure. Built to last.</p>
+    <p class="label">Independent digital strategist &amp; full-stack solutions architect</p>
+  </div>
+</footer>
+
+<!-- Lenis smooth scrolling (optional: the page works without it), then the page motion -->
+<script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
+<script src="./motion.js"></script>
+<script src="./select.js"></script>
+<script>
+(function () {
+  // header: solid once the page leaves the top
+  var header = document.querySelector('.site-header');
+  function stick() { header.classList.toggle('is-stuck', window.scrollY > 24); }
+  stick(); window.addEventListener('scroll', stick, { passive: true });
+
+  // mobile menu (disclosure pattern)
+  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('primary-nav');
+  function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Close' : 'Menu';
+    if (open) header.classList.add('is-stuck'); else stick();
+  }
+  btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); } });
+
+  // reveals: a plain geometry check, then detach
+  var items = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]')), ticking = false;
+  function reveal() {
+    ticking = false;
+    var limit = window.innerHeight * 0.94;
+    items = items.filter(function (el) {
+      if (el.getBoundingClientRect().top < limit) { el.classList.add('is-in'); return false; }
+      return true;
+    });
+    if (!items.length) { window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); }
+  }
+  function queue() { if (!ticking) { ticking = true; requestAnimationFrame(reveal); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  reveal();
+  setTimeout(reveal, 300);
+
+  // pinned copy fades in once its section is well into view and fades out as it leaves,
+  // so the figure can cross the screen between sections without running behind the text (opacity only)
+  var pins = Array.prototype.slice.call(document.querySelectorAll('.pin'));
+  function fade() {
+    var vh = window.innerHeight, desktop = window.innerWidth > 820;
+    pins.forEach(function (p) {
+      var r = p.getBoundingClientRect(), o = 1;
+      if (desktop) o = Math.max(0, Math.min(1, (0.45 * vh - r.top) / (0.35 * vh), (r.bottom - 0.55 * vh) / (0.35 * vh)));
+      p.firstElementChild.style.opacity = o.toFixed(3);
+    });
+  }
+  fade(); window.addEventListener('scroll', fade, { passive: true }); window.addEventListener('resize', fade);
+
+  // prototype form: checks the required fields, sends nothing
+  var form = document.getElementById('enquiry-form'), status = document.getElementById('form-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var firstBad = null;
+    form.querySelectorAll('[required]').forEach(function (f) {
+      var bad = !f.value.trim() || (f.type === 'email' && !f.checkValidity());
+      f.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad && !firstBad) firstBad = f;
+    });
+    if (firstBad) { status.textContent = 'Please complete the marked fields.'; firstBad.focus(); }
+    else { status.textContent = 'Prototype only. Nothing has been sent.'; }
+  });
+})();
+</script>
+<script type="module" src="./story.js"></script>
+</body>
+</html>

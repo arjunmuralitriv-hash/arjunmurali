@@ -1,0 +1,29 @@
+{
+  "name": "giuliano",
+  "vertexCount": 17974,
+  "indexCount": 90000,
+  "indexType": "uint16",
+  "bbox": {
+    "min": [
+      -0.682911,
+      -1.4,
+      -0.765857
+    ],
+    "max": [
+      0.682911,
+      1.4,
+      0.765857
+    ]
+  },
+  "hasUV": true,
+  "normalMap": "normal.jpg",
+  "aoMap": "ao.jpg",
+  "maps2k": {
+    "normalMap": "normal_2k.jpg",
+    "aoMap": "ao_2k.jpg"
+  },
+  "mapSize": 4096,
+  "sourceTriangles": 400040,
+  "triangles": 30000,
+  "credit": "Giuliano de' Medici, after Michelangelo. Cast scanned by SMK, National Gallery of Denmark. Public domain."
+}

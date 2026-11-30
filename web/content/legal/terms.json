@@ -1,0 +1,86 @@
+{
+  "slug": "terms",
+  "title": "Terms of use",
+  "version": "0.1 (draft)",
+  "effective": "[[PLACEHOLDER: effective date]]",
+  "draft": true,
+  "intro": "These terms apply to your use of this website. By using it you agree to them. If you do not agree, please do not use the website.",
+  "sections": [
+    {
+      "h": "About this website",
+      "p": [
+        "This website presents the work and services of Arjun Murali, an independent consultant based in India. Business details: [[PLACEHOLDER: legal name or trading name, and postal address]]. Contact: [[PLACEHOLDER: contact email]]."
+      ]
+    },
+    {
+      "h": "Information only",
+      "p": [
+        "The content of this website is general information about services and past work. It is not an offer, a quotation or professional advice. Sending an enquiry does not create a contract. Any work is carried out only under a separate written agreement, and that agreement, not these terms, governs the work."
+      ]
+    },
+    {
+      "h": "Project descriptions",
+      "p": [
+        "Case studies describe work as accurately as the available records allow. Project names, logos and marks shown on this website belong to their owners and appear only to identify the work."
+      ]
+    },
+    {
+      "h": "Ownership",
+      "p": [
+        "Unless stated otherwise, the text, design, code and visual material on this website belong to Arjun Murali. You may view the website and share links to it. You may not copy, republish or reuse its content for commercial purposes without written permission."
+      ],
+      "list": [
+        "The sculpture models and typefaces are used under their own licences and are credited in the footer of each page.",
+        "Third-party names and marks remain the property of their owners."
+      ]
+    },
+    {
+      "h": "Acceptable use",
+      "p": [
+        "You agree not to:"
+      ],
+      "list": [
+        "use the website in a way that breaks the law;",
+        "try to gain access to systems or data you are not allowed to reach;",
+        "disrupt the website, or send automated requests that place an unreasonable load on it;",
+        "send false, abusive or unsolicited promotional content through the enquiry form."
+      ]
+    },
+    {
+      "h": "Enquiries",
+      "p": [
+        "Please do not include confidential or sensitive information in an enquiry. Information you send is handled as described in the privacy policy."
+      ]
+    },
+    {
+      "h": "Links to other websites",
+      "p": [
+        "This website links to other websites, including client websites. Those websites are not under Arjun Murali’s control, and he is not responsible for their content or their practices."
+      ]
+    },
+    {
+      "h": "No warranty",
+      "p": [
+        "The website is provided as it is. Reasonable care is taken to keep it accurate and available, but there is no promise that it will be free of errors or always available. The 3D scene needs a recent browser and may not run on every device."
+      ]
+    },
+    {
+      "h": "Liability",
+      "p": [
+        "To the extent the law allows, Arjun Murali is not liable for any loss arising from use of this website or from reliance on its content. Nothing in these terms limits liability that cannot be limited by law. [[PLACEHOLDER: lawyer to confirm the wording and limits of this clause]]"
+      ]
+    },
+    {
+      "h": "Governing law",
+      "p": [
+        "These terms are governed by the laws of India. The courts at [[PLACEHOLDER: city]] have jurisdiction over any dispute about them."
+      ]
+    },
+    {
+      "h": "Changes",
+      "p": [
+        "These terms may be updated. The current version is always on this page, with its date."
+      ]
+    }
+  ]
+}

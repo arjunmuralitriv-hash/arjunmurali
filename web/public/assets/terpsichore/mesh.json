@@ -1,0 +1,31 @@
+{
+  "name": "terpsichore",
+  "vertexCount": 32376,
+  "indexCount": 162000,
+  "indexType": "uint16",
+  "bbox": {
+    "min": [
+      -0.632786,
+      -1.4,
+      -0.494624
+    ],
+    "max": [
+      0.632786,
+      1.4,
+      0.494624
+    ]
+  },
+  "hasUV": true,
+  "normalMap": "normal.jpg",
+  "aoMap": "ao.jpg",
+  "albedoMap": "albedo.jpg",
+  "maps2k": {
+    "normalMap": "normal_2k.jpg",
+    "aoMap": "ao_2k.jpg",
+    "albedoMap": "albedo_2k.jpg"
+  },
+  "mapSize": 4096,
+  "sourceTriangles": 114472,
+  "triangles": 54000,
+  "credit": "Terpsichore Lyran, Antonio Canova, 1816. The Cleveland Museum of Art, CC0."
+}

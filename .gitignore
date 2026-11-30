@@ -1,0 +1,24 @@
+# internal: project brief, research, client case-study evidence, working notes
+/CLAUDE.md
+/docs/
+/.claude/
+/.scratch/
+
+# source scans (large, third-party; see each asset's mesh.json for the credit)
+/assets-src/
+/prototypes/story/assets/guildhall/
+/prototypes/story/assets/terpsichore.before-foot-fix/
+
+# dependencies, builds, local environment
+node_modules/
+.next/
+out/
+.vercel
+.env*
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+Thumbs.db
+
+# superseded long case-study pages (drawn from the internal research)
+/prototypes/story/work/*.html
