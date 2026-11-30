@@ -258,7 +258,12 @@ export async function startStory(cv: HTMLCanvasElement, opts: StoryOptions): Pro
       yaw += Math.sin(t * 0.25) * 0.05 + carve * 0.9 * (1 - smooth(3.6, 4.0, f)) + (S.f - 4) * 0.5 * smooth(3.45, 3.85, f) * (1 - smooth(4.35, 4.75, f));
       const look = debug ? window.look : undefined;
       if (look) { eye = look.e.slice(); tgt = look.t.slice(); pan = look.pan || 0; yaw = look.yaw || 0; }   // for testing: a fixed camera
-      if (!wide) { pan = 0; eye = eye.map((v) => v * 1.35); eye[1] -= 0.9; tgt[1] -= 0.9; }
+      // a tall screen: stand further back (much further for the building), lift the figure into the clear part, and keep the finish on the face
+      if (!wide) {
+        const far = lerp(1.35, 2.15, smooth(5.3, 6, f));
+        const drop = lerp(0.55, 0.9, smooth(0.3, 1, f)) * (1 - 0.85 * smooth(3.5, 3.95, f) * (1 - smooth(4.3, 4.8, f))) + 2.0 * smooth(5.3, 6, f);
+        pan = 0; eye = eye.map((v) => v * far); eye[1] -= drop; tgt[1] -= drop;
+      }
       eye[0] += S.px * 0.35; eye[1] += S.py * 0.25; eye[0] += Math.sin(t * 0.21) * 0.04;
       const b = basis(eye, tgt); eye = eye.map((v, i) => v - b.x[i] * pan);
       if (debug) window.__cam = { f, eye: eye.slice(), tgt: tgt.slice(), yaw, pan };   // for testing: read back what the camera is doing
@@ -275,6 +280,8 @@ export async function startStory(cv: HTMLCanvasElement, opts: StoryOptions): Pro
       g.uniform1f(fx.u.uMode, 1); g.uniform1f(fx.u.uAmt, 1 - built); g.drawElements(g.TRIANGLES, 6, g.UNSIGNED_SHORT, shaftCount * 2);
 
       g.useProgram(stone.p); g.uniformMatrix4fv(stone.u.uVP, false, vp); g.uniform3fv(stone.u.uEye, eye); g.uniform3fv(stone.u.uKey, key);
+      g.uniform1f(stone.u.uFog, wide ? 1 : 1 + 1.1 * smooth(5.3, 6, f));   // a phone stands further back for the building, so the haze starts further out
+     
       g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, texN); g.uniform1i(stone.u.uNormalMap, 0); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, texA); g.uniform1i(stone.u.uAOMap, 1);
       g.activeTexture(g.TEXTURE2); g.bindTexture(g.TEXTURE_2D, texC); g.uniform1i(stone.u.uAlbedoMap, 2);
       const drawStone = (v: { vao: WebGLVertexArrayObject; count: number }, o: StoneOpts) => {
@@ -287,8 +294,8 @@ export async function startStory(cv: HTMLCanvasElement, opts: StoryOptions): Pro
         g.drawElements(g.TRIANGLES, v.count, g.UNSIGNED_INT, 0); g.depthFunc(g.LESS);
       };
 
-      if (built > 0.001) drawStone(facV, { rot: I3, off: [0, 0, -0.35], solid: built, tint: [0.56, 0.6, 0.7], rough: 0.85, mason: 1, glow: 0.2, rim: 0.1, y0: min[1] - 1.3, y1: max[1] + 5.2 });
-      const dim = (1 - sil * 0.9) * (1 + 0.55 * fin), blockA = lerp(0.16 * ghost, 0.88, smooth(0, 0.08, carve));
+      if (built > 0.001) drawStone(facV, { rot: I3, off: [0, 0, -0.35], solid: built, tint: [0.56, 0.6, 0.7].map((v) => v * (wide ? 1 : 1.5)), rough: 0.85, mason: 1, glow: 0.2, rim: 0.1, y0: min[1] - 1.3, y1: max[1] + 5.2 });
+      const dim = (1 - sil * 0.9) * (1 + 0.55 * fin) * (wide ? 1 : 1 + 0.5 * built), blockA = lerp(0.16 * ghost, 0.88, smooth(0, 0.08, carve));
       if (carve > 0.001 && away < 0.985) drawStone(figV, { rot, off, solid: carve, inv: 1, maps, detail: 1, alpha: 1 - away, whole: 1, tint: [dim, dim, dim], rim: 0.35 + sil * 1.4, y0: min[1], y1: max[1] });
       if (carve < 0.999 && blockA > 0.004) drawStone(blockV, { rot, off, solid: Math.min(1, carve * 1.12), inv: 1, cut: 1, alpha: blockA, tint: [0.62, 0.66, 0.76], rough: 1, rim: 0.5, y0: min[1], y1: max[1] + 0.12 });
 

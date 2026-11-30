@@ -201,7 +201,7 @@ void main(){ vLocal = aP; vN = uRot*aN; vW = uOff + uRot*aP; vUV = aUV; gl_Posit
 const STONE_FS = `#version 300 es
 precision highp float;
 in vec3 vLocal; in vec3 vN; in vec3 vW; in vec2 vUV;
-uniform vec3 uEye, uTint, uKey; uniform float uCut, uAlpha, uRough, uGlow, uHasMap, uHasAlbedo, uRim, uMason, uDetail; uniform mat3 uRot; uniform sampler2D uNormalMap, uAOMap, uAlbedoMap; out vec4 o;
+uniform vec3 uEye, uTint, uKey; uniform float uFog; uniform float uCut, uAlpha, uRough, uGlow, uHasMap, uHasAlbedo, uRim, uMason, uDetail; uniform mat3 uRot; uniform sampler2D uNormalMap, uAOMap, uAlbedoMap; out vec4 o;
 ${COMMON}
 // tangent frame from screen-space derivatives, so the mesh needs no stored tangents
 mat3 frame(vec3 N, vec3 p, vec2 uv){ vec3 dp1 = dFdx(p), dp2 = dFdy(p); vec2 du1 = dFdx(uv), du2 = dFdy(uv);
@@ -249,7 +249,7 @@ void main(){
     col += base * vec3(0.45,0.68,1.0) * pow(clamp(dot(V, -L1), 0.0, 1.0), 2.5) * pow(1.0 - abs(dot(n, V)), 1.5) * 0.9; }
   col += vec3(0.16,0.42,1.0) * pow(1.0 - max(dot(n, V), 0.0), 2.6) * uRim;
   col += vec3(1.0,0.77,0.42) * smoothstep(0.032, 0.0, edge) * 1.25 * uGlow * step(0.002, uSolid) * step(uSolid, 0.998);
-  col = mix(col, vec3(0.02,0.05,0.16), smoothstep(9.0, 30.0, distance(uEye, vW)));
+  col = mix(col, vec3(0.02,0.05,0.16), smoothstep(9.0 * uFog, 30.0 * uFog, distance(uEye, vW)));
   o = vec4(col*uAlpha, uAlpha);
 }`;
 
@@ -418,8 +418,10 @@ const STEP = () => innerHeight * 1.25;
    The story position is whatever anchor sits at the viewport centre, interpolated linearly between neighbours. */
 const sections = [...document.querySelectorAll('[data-scene]')];
 function anchors() { const out = [], vh = innerHeight;
-  for (const s of sections) { const r = (s.querySelector('[data-anchor]') || s).getBoundingClientRect(), n = +s.dataset.scene, top = r.top + scrollY, bot = r.bottom + scrollY;
-    if (s.hasAttribute('data-hold') && r.height > vh) out.push([top + vh / 2, n], [bot - vh / 2, n]); else out.push([(top + bot) / 2, n]); }
+  for (const s of sections) { const r = (innerWidth <= 820 ? s : s.querySelector('[data-anchor]') || s).getBoundingClientRect(), n = +s.dataset.scene, top = r.top + scrollY, bot = r.bottom + scrollY;
+    // on a phone every section after the hero opens with a clear stage: the scene arrives there and holds until the copy has passed
+    if (innerWidth <= 820 && n > 0) { out.push([top + vh * 0.05, n]); if (bot - vh / 2 > top + vh * 0.05) out.push([bot - vh / 2, n]); }
+    else if (s.hasAttribute('data-hold') && r.height > vh) out.push([top + vh / 2, n], [bot - vh / 2, n]); else out.push([(top + bot) / 2, n]); }
   return out; }
 function storyAt() { if (!sections.length) return scrollY / STEP();
   const a = anchors(), c = scrollY + innerHeight / 2; if (c <= a[0][0]) return a[0][1];
@@ -514,7 +516,7 @@ function frame(now) {
   eye[1] += rideY; tgt[1] += rideY;                                                                                                             // the camera follows the cut down the body
   yaw += Math.sin(t * 0.25) * 0.05 + carve * 0.9 * (1 - smooth(3.6, 4.0, f)) + (S.f - 4) * 0.5 * smooth(3.45, 3.85, f) * (1 - smooth(4.35, 4.75, f));
   if (window.look) { eye = window.look.e.slice(); tgt = window.look.t.slice(); pan = window.look.pan || 0; yaw = window.look.yaw || 0; }   // for testing: a fixed camera
-  if (!wide) { pan = 0; eye = eye.map(v => v * 1.35); eye[1] -= 0.9; tgt[1] -= 0.9; }
+  if (!wide) { const far = lerp(1.35, 2.15, smooth(5.3, 6, f)), drop = lerp(0.55, 0.9, smooth(0.3, 1, f)) * (1 - 0.85 * smooth(3.5, 3.95, f) * (1 - smooth(4.3, 4.8, f))) + 2.0 * smooth(5.3, 6, f); pan = 0; eye = eye.map(v => v * far); eye[1] -= drop; tgt[1] -= drop; }   // a tall screen: stand further back (much further for the building) and lift the figure into the clear part
   eye[0] += S.px * 0.35; eye[1] += S.py * 0.25; eye[0] += Math.sin(t * 0.21) * 0.04;
   const b = basis(eye, tgt); eye = eye.map((v, i) => v - b.x[i] * pan);
   window.__cam = { f, eye: eye.slice(), tgt: tgt.slice(), yaw, pan };   // for testing: read back what the camera is doing
@@ -530,7 +532,7 @@ function frame(now) {
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.bindVertexArray(fxV);
   gl.uniform1f(fx.u.uMode, 1); gl.uniform1f(fx.u.uAmt, 1 - built); gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, shaftCount * 2);
 
-  gl.useProgram(stone.p); gl.uniformMatrix4fv(stone.u.uVP, false, vp); gl.uniform3fv(stone.u.uEye, eye); gl.uniform3fv(stone.u.uKey, key);
+  gl.useProgram(stone.p); gl.uniformMatrix4fv(stone.u.uVP, false, vp); gl.uniform3fv(stone.u.uEye, eye); gl.uniform3fv(stone.u.uKey, key); gl.uniform1f(stone.u.uFog, wide ? 1 : 1 + 1.1 * smooth(5.3, 6, f));
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texN); gl.uniform1i(stone.u.uNormalMap, 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texA); gl.uniform1i(stone.u.uAOMap, 1);
   gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, texC); gl.uniform1i(stone.u.uAlbedoMap, 2);
   const drawStone = (v, o) => { gl.uniformMatrix3fv(stone.u.uRot, false, o.rot); gl.uniform3fv(stone.u.uOff, o.off); gl.uniform1f(stone.u.uSolid, o.solid); gl.uniform1f(stone.u.uInv, o.inv || 0);
@@ -541,8 +543,8 @@ function frame(now) {
     if ((o.alpha ?? 1) < 0.99) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); } else { gl.disable(gl.BLEND); gl.depthMask(true); }
     gl.drawElements(gl.TRIANGLES, v.count, gl.UNSIGNED_INT, 0); gl.depthFunc(gl.LESS); };
 
-  if (built > 0.001) drawStone(facV, { rot: I3, off: [0, 0, -0.35], solid: built, tint: [0.56, 0.6, 0.7], rough: 0.85, mason: 1, glow: 0.2, rim: 0.1, y0: min[1] - 1.3, y1: max[1] + 5.2 });
-  const dim = (1 - sil * 0.9) * (1 + 0.55 * fin), blockA = lerp(0.16 * ghost, 0.88, smooth(0, 0.08, carve));
+  if (built > 0.001) drawStone(facV, { rot: I3, off: [0, 0, -0.35], solid: built, tint: [0.56, 0.6, 0.7].map(v => v * (wide ? 1 : 1.5)), rough: 0.85, mason: 1, glow: 0.2, rim: 0.1, y0: min[1] - 1.3, y1: max[1] + 5.2 });
+  const dim = (1 - sil * 0.9) * (1 + 0.55 * fin) * (wide ? 1 : 1 + 0.5 * built), blockA = lerp(0.16 * ghost, 0.88, smooth(0, 0.08, carve));
   if (carve > 0.001 && away < 0.985) drawStone(figV, { rot, off, solid: carve, inv: 1, maps, detail: 1, alpha: 1 - away, whole: 1, tint: [dim, dim, dim], rim: 0.35 + sil * 1.4, y0: min[1], y1: max[1] });
   if (carve < 0.999 && blockA > 0.004) drawStone(blockV, { rot, off, solid: Math.min(1, carve * 1.12), inv: 1, cut: 1, alpha: blockA, tint: [0.62, 0.66, 0.76], rough: 1, rim: 0.5, y0: min[1], y1: max[1] + 0.12 });
 

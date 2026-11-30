@@ -55,7 +55,7 @@ void main(){ vLocal = aP; vN = uRot*aN; vW = uOff + uRot*aP; vUV = aUV; gl_Posit
 export const STONE_FS = `#version 300 es
 precision highp float;
 in vec3 vLocal; in vec3 vN; in vec3 vW; in vec2 vUV;
-uniform vec3 uEye, uTint, uKey; uniform float uCut, uAlpha, uRough, uGlow, uHasMap, uHasAlbedo, uRim, uMason, uDetail; uniform mat3 uRot; uniform sampler2D uNormalMap, uAOMap, uAlbedoMap; out vec4 o;
+uniform vec3 uEye, uTint, uKey; uniform float uFog; uniform float uCut, uAlpha, uRough, uGlow, uHasMap, uHasAlbedo, uRim, uMason, uDetail; uniform mat3 uRot; uniform sampler2D uNormalMap, uAOMap, uAlbedoMap; out vec4 o;
 ${COMMON}
 // tangent frame from screen-space derivatives, so the mesh needs no stored tangents
 mat3 frame(vec3 N, vec3 p, vec2 uv){ vec3 dp1 = dFdx(p), dp2 = dFdy(p); vec2 du1 = dFdx(uv), du2 = dFdy(uv);
@@ -103,7 +103,7 @@ void main(){
     col += base * vec3(0.45,0.68,1.0) * pow(clamp(dot(V, -L1), 0.0, 1.0), 2.5) * pow(1.0 - abs(dot(n, V)), 1.5) * 0.9; }
   col += vec3(0.16,0.42,1.0) * pow(1.0 - max(dot(n, V), 0.0), 2.6) * uRim;
   col += vec3(1.0,0.77,0.42) * smoothstep(0.032, 0.0, edge) * 1.25 * uGlow * step(0.002, uSolid) * step(uSolid, 0.998);
-  col = mix(col, vec3(0.02,0.05,0.16), smoothstep(9.0, 30.0, distance(uEye, vW)));
+  col = mix(col, vec3(0.02,0.05,0.16), smoothstep(9.0 * uFog, 30.0 * uFog, distance(uEye, vW)));
   o = vec4(col*uAlpha, uAlpha);
 }`;
 

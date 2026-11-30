@@ -46,8 +46,11 @@ export class Timeline {
   anchors(): [number, number][] {
     const out: [number, number][] = [], vh = innerHeight;
     for (const s of this.sections) {
-      const r = (s.querySelector('[data-anchor]') || s).getBoundingClientRect(), n = +(s.dataset.scene ?? 0), top = r.top + scrollY, bot = r.bottom + scrollY;
-      if (s.hasAttribute('data-hold') && r.height > vh) out.push([top + vh / 2, n], [bot - vh / 2, n]);
+      const phone = innerWidth <= 820;
+      const r = (phone ? s : s.querySelector('[data-anchor]') || s).getBoundingClientRect(), n = +(s.dataset.scene ?? 0), top = r.top + scrollY, bot = r.bottom + scrollY;
+      // on a phone every section after the hero opens with a clear stage: the scene arrives there and holds until the copy has passed
+      if (phone && n > 0) { out.push([top + vh * 0.05, n]); if (bot - vh / 2 > top + vh * 0.05) out.push([bot - vh / 2, n]); }
+      else if (s.hasAttribute('data-hold') && r.height > vh) out.push([top + vh / 2, n], [bot - vh / 2, n]);
       else out.push([(top + bot) / 2, n]);
     }
     return out;
