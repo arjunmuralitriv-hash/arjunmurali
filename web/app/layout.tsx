@@ -10,6 +10,7 @@ import { Header } from '@/components/navigation/Header';
 import { Footer } from '@/components/navigation/Footer';
 import { identity } from '@/content/site';
 import { SITE_URL, robotsMeta } from '@/lib/site';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         {children}
         <Footer />
         <MotionRoot />
+        <SpeedInsights />
       </body>
     </html>
   );
